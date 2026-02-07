@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart | NearShopMap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Cart CSS -->
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar">
+    <div class="logo">🛒 NearShopMap</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/shops}">Shops</a>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/cart}" class="active">Cart</a>
+    </nav>
+</header>
+
+<!-- ================= CART SECTION ================= -->
+<section class="cart-section">
+
+    <!-- ================= EMPTY CART ================= -->
+    <div class="empty-cart" th:if="${#lists.isEmpty(cartItems)}">
+        <img src="/images/empty-cart.png" alt="Empty Cart">
+        <h2>Your cart is empty</h2>
+        <p>Add products from nearby shops to continue shopping</p>
+        <a th:href="@{/products}" class="btn">Browse Products</a>
+    </div>
+
+    <!-- ================= CART CONTENT ================= -->
+    <div class="cart-container" th:if="${!#lists.isEmpty(cartItems)}">
+
+        <!-- ================= LEFT ITEMS ================= -->
+        <div class="cart-items">
+
+            <!-- ================= ITEM CARD ================= -->
+            <div class="cart-card" th:each="item : ${cartItems}">
+
+                <!-- PRODUCT IMAGE (STATIC DEFAULT) -->
+                <img src="/images/product-default.png" alt="Product">
+
+                <!-- PRODUCT INFO -->
+                <div class="info">
+                    <h3 th:text="${item.productName}">Product Name</h3>
+
+                    <div class="price">
+                        ₹<span th:text="${item.price}">0</span>
+                    </div>
+                </div>
+
+                <!-- QUANTITY -->
+                <div class="qty-controls">
+                    <span class="qty" th:text="${item.quantity}">1</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= RIGHT SUMMARY ================= -->
+        <div class="cart-summary">
+
+            <h3>Order Summary</h3>
+
+            <div class="row">
+                <span>Items</span>
+                <span th:text="${totalItems}">0</span>
+            </div>
+
+            <div class="row">
+                <span>Subtotal</span>
+                <span>
+                    ₹<span th:text="${#numbers.formatDecimal(
+                        cartItems.stream()
+                        .mapToDouble(i -> i.price * i.quantity)
+                        .sum(), 1, 2)}">0</span>
+                </span>
+            </div>
+
+            <div class="row">
+                <span>Delivery</span>
+                <span class="free">FREE</span>
+            </div>
+
+            <hr>
+
+            <div class="row total">
+                <strong>Total</strong>
+                <strong>
+                    ₹<span th:text="${#numbers.formatDecimal(
+                        cartItems.stream()
+                        .mapToDouble(i -> i.price * i.quantity)
+                        .sum(), 1, 2)}">0</span>
+                </strong>
+            </div>
+
+            <!-- ✅ PLACE ORDER -->
+            <form th:action="@{/place-order}" method="post">
+                <button type="submit" class="checkout">
+                    Place Order
+                </button>
+            </form>
+
+            <p class="note">
+                🔒 Secure checkout • Cash on Delivery available
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <p>© 2026 NearShopMap • Shop Local, Grow Local 🇮🇳</p>
+</footer>
+
+</body>
+</html>

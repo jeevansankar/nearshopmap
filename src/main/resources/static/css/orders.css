@@ -1,0 +1,181 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #f1f5f9, #e2e8f0);
+  color: #0f172a;
+  min-height: 100vh;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 0.5px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  color: #334155;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: #2563eb;
+}
+
+/* ================= ORDERS CONTAINER ================= */
+.orders-container {
+  max-width: 900px;
+  margin: 40px auto 80px;
+  padding: 0 20px;
+}
+
+.orders-container h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  color: #0f172a;
+}
+
+/* ================= ORDER CARD ================= */
+.order-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.12);
+}
+
+/* ================= ORDER HEADER ================= */
+.order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.order-header span {
+  font-size: 14px;
+  color: #334155;
+}
+
+/* ================= STATUS BADGES ================= */
+.status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.in-progress {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.status.delivered {
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+/* ================= ORDER BODY ================= */
+.order-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin-bottom: 20px;
+}
+
+.order-body p {
+  font-size: 15px;
+  color: #475569;
+}
+
+.order-body strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ================= ORDER FOOTER ================= */
+.order-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: none;
+}
+
+.btn.primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1.5px solid #cbd5f5;
+  color: #2563eb;
+}
+
+.btn.outline:hover {
+  background: #eff6ff;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 640px) {
+  .order-body {
+    grid-template-columns: 1fr;
+  }
+
+  .order-footer {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

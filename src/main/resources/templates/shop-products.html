@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${shop.name} + ' | NearShopMap'">Shop Products</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Page CSS -->
+    <link rel="stylesheet" th:href="@{/css/shop-products.css}">
+</head>
+<body>
+
+<!-- ===================== TOP HEADER ===================== -->
+<header class="top-header">
+    <div class="left">
+        <h2 class="shop-name" th:text="${shop.name}">Shop Name</h2>
+        <p class="shop-street">
+            📍 <span th:text="${shop.street}">Street Name</span>
+        </p>
+    </div>
+
+    <div class="right">
+        <span class="rating">
+            ⭐ <span th:text="${shop.rating != null ? shop.rating : '4.5'}">4.5</span>
+        </span>
+
+        <span class="status open" th:if="${shop.open}">OPEN</span>
+        <span class="status closed" th:if="${!shop.open}">CLOSED</span>
+
+        <a th:href="@{/cart}" class="cart-btn">🛒 Cart</a>
+    </div>
+</header>
+
+<!-- ===================== OFFERS STRIP ===================== -->
+<section class="offers-strip">
+    <div class="offers-track">
+        <div class="offer">🔥 FESTIVE SALE – UP TO 40% OFF</div>
+        <div class="offer">⚡ FREE DELIVERY ABOVE ₹499</div>
+        <div class="offer">🎁 BUY 2 GET 1 FREE</div>
+        <div class="offer">💰 BEST PRICE GUARANTEED</div>
+    </div>
+</section>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section class="products-section">
+
+    <div class="products-header">
+        <h2>Available Products</h2>
+        <span class="count"
+              th:text="${#lists.size(products)} + ' items'">0 items</span>
+    </div>
+
+    <div class="products-grid">
+
+        <!-- ================= PRODUCT CARD ================= -->
+        <div class="product-card" th:each="product : ${products}">
+
+            <div class="img-box">
+                <img th:src="${product.imageUrl != null ? product.imageUrl : '/images/product-default.png'}"
+                     onerror="this.src='/images/product-default.png'"
+                     alt="Product Image">
+
+                <span class="discount" th:if="${product.mrp != null}">
+                    <span th:text="${T(java.lang.Math)
+                    .round((product.mrp - product.price) * 100 / product.mrp)}"></span>% OFF
+                </span>
+            </div>
+
+            <div class="product-info">
+                <h3 th:text="${product.name}">Product Name</h3>
+
+                <p class="category"
+                   th:text="${product.category != null ? product.category : 'General'}">
+                    Category
+                </p>
+
+                <div class="price-row">
+                    <span class="price">
+                        ₹<span th:text="${product.price}">0</span>
+                    </span>
+
+                    <span class="mrp" th:if="${product.mrp != null}">
+                        ₹<span th:text="${product.mrp}">0</span>
+                    </span>
+                </div>
+
+                <div class="bottom-row">
+                    <span class="rating">
+                        ⭐ <span th:text="${product.rating != null ? product.rating : '4.4'}">4.4</span>
+                    </span>
+
+                    <!-- ✅ ADD TO CART → REDIRECT TO CART -->
+                    <form th:action="@{/cart/add}" method="post">
+                        <input type="hidden" name="productId" th:value="${product.id}">
+                        <button type="submit" class="add-btn">
+                            ADD
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(products)}">
+            <p>No products available 😔</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <p>© 2026 NearShopMap • Empowering Local Businesses 🇮🇳</p>
+</footer>
+
+</body>
+</html>

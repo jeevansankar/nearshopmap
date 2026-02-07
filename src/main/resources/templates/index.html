@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NearShopMap | Hyperlocal Marketplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Leaflet CSS (FREE MAP) -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">🗺️ NearShopMap</div>
+  <nav>
+    <a href="/"><i class="fa fa-home"></i> Home</a>
+    <a href="/shops"><i class="fa fa-store"></i> Shops</a>
+    <a href="/orders"><i class="fa fa-box"></i> Orders</a>
+    <a href="/cart"><i class="fa fa-cart-shopping"></i> Cart</a>
+    <a href="/login"><i class="fa fa-user"></i> Login</a>
+    <button id="themeToggle" class="theme-toggle">🌙 Dark</button>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+
+  <!-- LEFT TEXT -->
+  <div class="hero-text">
+    <h1>
+      Street-Wise Shopping,<br>
+      <span>Trusted & Local</span>
+    </h1>
+
+    <p>
+      Discover verified prices, real offers, and trusted shops
+      right in your street.
+    </p>
+
+    <a href="/shops" class="btn primary">
+      <i class="fa fa-location-dot"></i>
+      Explore Nearby Shops
+    </a>
+  </div>
+  <!-- CENTER SEARCH -->
+<div class="hero-search">
+  <div class="search-box">
+    <i class="fa fa-magnifying-glass"></i>
+    <input 
+      type="text"
+      placeholder="Search products, shops, categories..."
+    >
+    <button>
+      Search
+    </button>
+  </div>
+
+  <div class="search-tags">
+    <span>Groceries</span>
+    <span>Medical</span>
+    <span>Electronics</span>
+    <span>Offers</span>
+  </div>
+</div>
+
+
+  <!-- RIGHT MAP -->
+  <div class="hero-map-box">
+    <div id="map"></div>
+  </div>
+
+</section>
+
+
+<!-- ================= TRUST STRIP ================= -->
+
+<section class="trust-strip">
+  <div class="trust-scroll">
+    <div>✔ Verified Prices</div>
+    <div>✔ Local Sellers</div>
+    <div>✔ Trusted Streets</div>
+    <div>✔ Quick Delivery</div>
+
+    <!-- duplicate for smooth loop -->
+    <div>✔ Verified Prices</div>
+    <div>✔ Local Sellers</div>
+    <div>✔ Trusted Streets</div>
+    <div>✔ Quick Delivery</div>
+  </div>
+</section>
+<!-- ================= TOP SALES ================= -->
+<section class="section">
+  <h2>🔥 Top Sales in Your City</h2>
+
+  <div class="grid">
+
+    <div class="card sponsored">
+      <img src="https://freedesignresources.net/wp-content/uploads/2021/06/Banner-Fresh-Market_Zheva-Studio_030621_prev03.jpg">
+      <h3>Fresh Mart</h3>
+      <p class="address">📍 Main Street, Near Bus Stop</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 Flat 10% OFF</div>
+    </div>
+
+    <div class="card">
+      <img src="https://img.freepik.com/premium-psd/promo-special-sale-t-shirt-banner-template_361928-1636.jpg">
+      <h3>Super Save Mart</h3>
+      <p class="address">📍 Main Street, Opposite Bank</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 Up to 50% OFF</div>
+    </div>
+
+    <div class="card">
+      <img src="https://img.freepik.com/free-vector/electronics-store-template-design_23-2151143839.jpg">
+      <h3>Microphones</h3>
+      <p class="address">📍 2nd Street, Ramannapeta</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 30% OFF</div>
+    </div>
+
+    <div class="card">
+      <img src="https://static.vecteezy.com/system/resources/previews/002/453/548/non_2x/sale-discount-banner-template-promotion-illustration-free-vector.jpg">
+      <h3>Daily Needs</h3>
+      <p class="address">📍 Market Road, Near Temple</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 90% OFF</div>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn.grabon.in/gograbon/images/web-images/uploads/1593767938443/groceries-offers.jpg">
+      <h3>Green Grocers</h3>
+      <p class="address">📍 Bus Stand Area</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 90% OFF on Veggies</div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.pinimg.com/originals/f0/f9/e4/f0f9e45724771f16745ad3f6f640d3ce.jpg">
+      <h3>Electro Hub</h3>
+      <p class="address">📍 MG Road, City Mall</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 Up to 60% OFF</div>
+    </div>
+
+    <div class="card">
+      <img src="https://marketplace.canva.com/EAFED4mfw94/1/0/800w/canva-yellow-white-modern-special-discount-banner-iR566g35NlQ.jpg">
+      <h3>Fashion Point</h3>
+      <p class="address">📍 City Center, 1st Floor</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 Buy 1 Get 1</div>
+    </div>
+
+    <div class="card">
+      <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/ca6cd7150863355.63021c4cc4737.jpg">
+      <h3>Mobile World</h3>
+      <p class="address">📍 Station Road</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 40% OFF</div>
+    </div>
+
+    <div class="card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.PfeOWqcl_DdTqQaLk8TuXQHaEc?pid=Api&P=0&h=180">
+      <h3>Home Essentials</h3>
+      <p class="address">📍 Ring Road</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 15% OFF</div>
+    </div>
+
+    <div class="card">
+      <img src="https://static.vecteezy.com/system/resources/previews/023/107/435/original/promo-banner-with-stack-of-books-globe-inkwell-quill-plant-lantern-ebook-world-book-day-bookstore-bookshop-library-book-lover-bibliophile-education-for-poster-cover-advertising-vector.jpg">
+      <h3>Book Zone</h3>
+      <p class="address">📍 College Road</p>
+      <span class="tag">Top Sale</span>
+      <div class="discount">💸 25% OFF</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= VIDEO ADS ================= -->
+<section class="video-ads">
+  <h2>📢 Top ADS IN CITY</h2>
+
+  <div class="video-grid">
+    <div class="card sponsored">
+      <video muted autoplay loop playsinline>
+        <source src="/videos/video-171.mp4" type="video/mp4">
+      </video>
+      <div class="ad-info">
+        <h4>Local Offer</h4>
+        <p>Best discounts near your street</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <video muted autoplay loop playsinline>
+        <source src="/videos/video-924.mp4" type="video/mp4">
+      </video>
+      <div class="ad-info">
+        <h4>Shop Promotion</h4>
+        <p>Limited time street ad</p>
+      </div>
+    </div><div class="card sponsored">
+      <video muted autoplay loop playsinline>
+        <source src="/videos/video-171.mp4" type="video/mp4">
+      </video>
+      <div class="ad-info">
+        <h4>Local Offer</h4>
+        <p>Best discounts near your street</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <video muted autoplay loop playsinline>
+        <source src="/videos/video-97.mp4" type="video/mp4">
+      </video>
+      <div class="ad-info">
+        <h4>Shop Promotion</h4>
+        <p>Limited time street ad</p>
+      </div>
+    </div>
+
+    <div class="card sponsored">
+      <video muted autoplay loop playsinline>
+        <source src="/videos/video-924.mp4" type="video/mp4">
+      </video>
+      <div class="ad-info">
+        <h4>Local Offer</h4>
+        <p>Best discounts near your street</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <video muted autoplay loop playsinline>
+        <source src="/videos/video-171.mp4" type="video/mp4">
+      </video>
+      <div class="ad-info">
+        <h4>Shop Promotion</h4>
+        <p>Limited time street ad</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <video muted autoplay loop playsinline>
+        <source src="/videos/video-97.mp4" type="video/mp4">
+      </video>
+      <div class="ad-info">
+        <h4>Festival Sale</h4>
+        <p>Street special deals</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <h2>Support Local Shops & Save Daily 💙</h2>
+  <p>Promote your shop • Reach nearby customers • Grow faster</p>
+  <a href="/shops" class="btn secondary">
+    <i class="fa fa-store"></i> View All Shops
+  </a>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2026 NearShopMap • Made for Local India 🇮🇳</p>
+</footer>
+
+<!-- ================= DARK MODE ================= -->
+<script>
+const toggleBtn = document.getElementById("themeToggle");
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  toggleBtn.innerText =
+    document.body.classList.contains("dark") ? "☀ Light" : "🌙 Dark";
+});
+</script>
+
+<!-- ================= LEAFLET MAP SCRIPT ================= -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const fallbackLocation = [17.3850, 78.4867]; // Hyderabad
+
+const map = L.map("map").setView(fallbackLocation, 14);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "© OpenStreetMap contributors"
+}).addTo(map);
+
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const userLoc = [pos.coords.latitude, pos.coords.longitude];
+      map.setView(userLoc, 15);
+      L.marker(userLoc).addTo(map).bindPopup("You are here").openPopup();
+    }
+  );
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nearby Shops | NearShopMap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Global + Page CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="logo">NearShopMap</div>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/shops}" class="active">Shops</a>
+        <a th:href="@{/orders}">Orders</a>
+        <a th:href="@{/cart}">Cart</a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="shop-hero">
+
+  <form th:action="@{/shops}" method="get" class="search-box">
+    <input type="text" name="street" placeholder="Search by street, shop, or market">
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="shop-hero-inner">
+    <h1>                                    Discover Local Shops Near You</h1>
+    <p>Real shops • Real offers • Trusted streets</p>
+  </div>
+
+</section>
+
+
+<!-- ================= SCROLLING ADS ================= -->
+<section class="ads-section">
+    <div class="ads-wrapper">
+        <div class="ads-track">
+
+            <div class="ad-card">
+                <img src="https://as1.ftcdn.net/v2/jpg/06/52/60/42/1000_F_652604272_6hxIdQVCPFECbw6JIyU1rZeKdhUVVHoL.jpg">
+                <span>🔥 Festival Sale – Up to 40% Off</span>
+            </div>
+
+            <div class="ad-card">
+                <img src="https://rare-gallery.com/uploads/posts/524600-aubergines-bio.jpg">
+                <span>🛒 Fresh Groceries Everyday</span>
+            </div>
+
+            <div class="ad-card">
+                <img src="https://dailypost.ng/wp-content/uploads/2018/09/Electronic-mega-Sales-image-1.jpg">
+                <span>⚡ Electronics Mega Deals</span>
+            </div>
+
+            <div class="ad-card">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.Pc0Gq_jiKIYkR6iBcQ6fsgHaEK">
+                <span>🏷️ Kirana Top Offers</span>
+            </div>
+
+            <!-- duplicate for smooth loop -->
+            <div class="ad-card">
+                <img src="https://www.shutterstock.com/shutterstock/videos/1107010805/thumb/2.jpg">
+                <span>🔥 Festival Sale – Up to 40% Off</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= SHOPS GRID ================= -->
+<section class="shops-wrapper">
+    <div class="shops-grid">
+
+        <a class="shop-card"
+           th:each="shop : ${shops}"
+           th:href="@{/shop-products(shopId=${shop.id})}">
+
+            <!-- ✅ IMAGE FROM DATABASE -->
+            <img class="shop-img"
+                 th:src="${shop.imageUrl != null ? shop.imageUrl : '/images/shop-default.png'}"
+                 alt="Shop Image">
+
+            <!-- STATUS -->
+            <span class="status open" th:if="${shop.open}">Open</span>
+            <span class="status closed" th:if="${!shop.open}">Closed</span>
+
+            <!-- CONTENT -->
+            <div class="shop-content">
+                <h3 th:text="${shop.name}">Shop Name</h3>
+
+                <p class="street">
+                    📍 <span th:text="${shop.street}">Street</span>
+                </p>
+
+                <div class="meta">
+                    <span class="rating"
+                          th:text="${shop.rating != null ? shop.rating : '4.2'}">
+                        4.2
+                    </span>
+
+                    <span class="distance"
+                          th:text="${shop.distance != null ? shop.distance + ' km' : '0.6 km'}">
+                        0.6 km
+                    </span>
+                </div>
+
+                <span class="badge" th:if="${shop.topSale}">
+                    🔥 Top Sale
+                </span>
+            </div>
+
+        </a>
+
+        <!-- EMPTY STATE -->
+        <div class="empty" th:if="${#lists.isEmpty(shops)}">
+            No shops found 😔
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2026 NearShopMap • Built for Local India 🇮🇳
+</footer>
+
+</body>
+</html>

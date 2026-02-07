@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NearShopMap – Secure Login</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --primary:#4f46e5;
+  --secondary:#22c55e;
+  --accent:#06b6d4;
+  --dark:#0f172a;
+  --light:#f8fafc;
+  --glass:rgba(255,255,255,0.15);
+}
+
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+/* ================= BODY ================= */
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at top left,#6366f1,transparent 40%),
+    radial-gradient(circle at bottom right,#22c55e,transparent 40%),
+    linear-gradient(135deg,#020617,#0f172a);
+  color:var(--light);
+}
+
+/* ================= CARD ================= */
+.container{
+  width:95%;
+  max-width:440px;
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border-radius:24px;
+  padding:36px;
+  box-shadow:0 25px 70px rgba(0,0,0,0.45);
+  animation:fadeUp .6s ease;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= HEADINGS ================= */
+h2{
+  text-align:center;
+  font-size:26px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:14px;
+  opacity:.85;
+  margin-bottom:26px;
+}
+
+/* ================= ROLE BUTTONS ================= */
+.role-btn{
+  width:100%;
+  padding:18px;
+  margin-bottom:14px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:.3s;
+}
+
+.role-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 40px rgba(79,70,229,.45);
+}
+
+/* ================= FORMS ================= */
+.form{display:none;}
+
+/* ================= INPUTS ================= */
+.input-box{
+  position:relative;
+  margin-bottom:14px;
+}
+
+.input-box i{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#94a3b8;
+}
+
+.input-box input,
+.input-box textarea{
+  width:100%;
+  padding:14px 14px 14px 42px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  font-size:15px;
+}
+
+.input-box input::placeholder,
+.input-box textarea::placeholder{
+  color:#cbd5e1;
+}
+
+.input-box input:focus,
+.input-box textarea:focus{
+  outline:none;
+  border-color:var(--secondary);
+  background:rgba(255,255,255,.18);
+}
+
+/* ================= BUTTON ================= */
+.main,
+.register-btn{
+  width:100%;
+  padding:16px;
+  margin-top:10px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--secondary),#16a34a);
+  color:#fff;
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.main:hover,
+.register-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 15px 40px rgba(34,197,94,.45);
+}
+
+/* ================= LINKS ================= */
+.links{
+  text-align:center;
+  margin-top:16px;
+  font-size:13px;
+}
+
+.links span{
+  color:#a5b4fc;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ================= SHOP ID ================= */
+#shopId{
+  background:rgba(34,197,94,.2);
+  border:1.5px dashed var(--secondary);
+  color:#bbf7d0;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ROLE SELECT -->
+<div class="container" id="roleSelect">
+  <h2>NearShopMap</h2>
+  <p class="subtitle">Login to continue</p>
+  <button class="role-btn" onclick="showCustomerLogin()">
+    <i class="fa-solid fa-user"></i> Customer
+  </button>
+  <button class="role-btn" onclick="showOwnerLogin()">
+    <i class="fa-solid fa-store"></i> Shop Owner
+  </button>
+</div>
+
+<!-- CUSTOMER LOGIN -->
+<div class="container form" id="customerLogin">
+  <h2>Customer Login</h2>
+  <div class="input-box"><i class="fa fa-envelope"></i><input placeholder="Email or Mobile"></div>
+  <div class="input-box"><i class="fa fa-lock"></i><input type="password" placeholder="Password"></div>
+  <button class="main">Login</button>
+  <div class="links">
+    <span onclick="showCustomerRegister()">Register</span> |
+    <span onclick="showCustomerForgot()">Forgot?</span> |
+    <span onclick="backToRole()">Back</span>
+  </div>
+</div>
+
+<!-- CUSTOMER REGISTER -->
+<div class="container form" id="customerRegister">
+  <h2>Create Account</h2>
+  <div class="input-box"><i class="fa fa-user"></i><input placeholder="Full Name"></div>
+  <div class="input-box"><i class="fa fa-phone"></i><input placeholder="Mobile"></div>
+  <div class="input-box"><i class="fa fa-envelope"></i><input placeholder="Email"></div>
+  <div class="input-box"><i class="fa fa-lock"></i><input type="password" placeholder="Password"></div>
+  <button class="register-btn">Register</button>
+  <div class="links">
+    <span onclick="showCustomerLogin()">Login</span> |
+    <span onclick="backToRole()">Back</span>
+  </div>
+</div>
+
+<!-- CUSTOMER FORGOT -->
+<div class="container form" id="customerForgot">
+  <h2>Reset Password</h2>
+  <div class="input-box"><i class="fa fa-envelope"></i><input placeholder="Email or Mobile"></div>
+  <button class="main">Send OTP</button>
+  <div class="links">
+    <span onclick="showCustomerLogin()">Login</span> |
+    <span onclick="backToRole()">Back</span>
+  </div>
+</div>
+
+<!-- OWNER -->
+<div class="container form" id="ownerLogin">
+  <h2>Shop Owner</h2>
+
+  <div id="ownerLoginForm">
+    <div class="input-box"><i class="fa fa-envelope"></i><input placeholder="Email or Mobile"></div>
+    <div class="input-box"><i class="fa fa-lock"></i><input type="password" placeholder="Password"></div>
+    <button class="main">Login</button>
+    <div class="links">
+      <span onclick="showOwnerRegister()">Register</span> |
+      <span onclick="showOwnerForgot()">Forgot?</span>
+    </div>
+  </div>
+
+  <div id="ownerRegisterForm" class="form">
+    <div class="input-box"><i class="fa fa-hashtag"></i><input id="shopId" readonly></div>
+    <div class="input-box"><i class="fa fa-user"></i><input placeholder="Owner Name"></div>
+    <div class="input-box"><i class="fa fa-store"></i><input placeholder="Shop Name"></div>
+    <div class="input-box"><i class="fa fa-phone"></i><input placeholder="Mobile"></div>
+    <div class="input-box"><i class="fa fa-envelope"></i><input placeholder="Email"></div>
+    <div class="input-box"><i class="fa fa-location-dot"></i><textarea placeholder="Shop Address"></textarea></div>
+    <div class="input-box"><i class="fa fa-lock"></i><input type="password" placeholder="Password"></div>
+    <button class="register-btn">Register Shop</button>
+    <div class="links">
+      <span onclick="showOwnerLoginForm()">Login</span> |
+      <span onclick="backToRole()">Back</span>
+    </div>
+  </div>
+
+  <div id="ownerForgotForm" class="form">
+    <div class="input-box"><i class="fa fa-envelope"></i><input placeholder="Email or Mobile"></div>
+    <button class="main">Send OTP</button>
+    <div class="links">
+      <span onclick="showOwnerLoginForm()">Login</span> |
+      <span onclick="backToRole()">Back</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function backToRole(){
+  roleSelect.style.display="block";
+  customerLogin.style.display="none";
+  customerRegister.style.display="none";
+  customerForgot.style.display="none";
+  ownerLogin.style.display="none";
+}
+
+function showCustomerLogin(){backToRole();roleSelect.style.display="none";customerLogin.style.display="block";}
+function showCustomerRegister(){customerLogin.style.display="none";customerRegister.style.display="block";}
+function showCustomerForgot(){customerLogin.style.display="none";customerForgot.style.display="block";}
+
+function showOwnerLogin(){
+  backToRole();
+  roleSelect.style.display="none";
+  ownerLogin.style.display="block";
+  showOwnerLoginForm();
+}
+
+function showOwnerRegister(){
+  ownerLoginForm.style.display="none";
+  ownerRegisterForm.style.display="block";
+  ownerForgotForm.style.display="none";
+  generateShopId();
+}
+
+function showOwnerForgot(){
+  ownerLoginForm.style.display="none";
+  ownerRegisterForm.style.display="none";
+  ownerForgotForm.style.display="block";
+}
+
+function showOwnerLoginForm(){
+  ownerLoginForm.style.display="block";
+  ownerRegisterForm.style.display="none";
+  ownerForgotForm.style.display="none";
+}
+
+function generateShopId(){
+  shopId.value="NSM-SHOP-"+Math.floor(1000+Math.random()*9000);
+}
+</script>
+
+</body>
+</html>

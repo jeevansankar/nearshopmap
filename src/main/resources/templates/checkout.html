@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | NearShopMap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">NearShopMap</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<!-- CHECKOUT -->
+<section class="checkout-container">
+
+    <!-- DELIVERY DETAILS -->
+    <div class="checkout-box">
+        <h2>Delivery Details</h2>
+
+        <input type="text" placeholder="Full Name">
+        <input type="text" placeholder="Mobile Number">
+        <input type="text" placeholder="Street Name">
+        <input type="text" placeholder="House / Flat No">
+        <textarea placeholder="Delivery Instructions (optional)"></textarea>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="checkout-box">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Rice Bag</span>
+            <span>₹1200</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Cooking Oil (x2)</span>
+            <span>₹360</span>
+        </div>
+
+        <hr>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span>₹1560</span>
+        </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="checkout-box">
+        <h2>Payment Method</h2>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" checked>
+            Cash on Delivery
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment">
+            UPI / Online Payment
+        </label>
+
+        <button class="btn primary full">Place Order</button>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 NearShopMap</p>
+</footer>
+
+</body>
+</html>

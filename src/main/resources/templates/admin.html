@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel | NearShopMap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">NearShopMap Admin</div>
+    <nav>
+        <a href="/index">View Site</a>
+        <a href="/login">Logout</a>
+    </nav>
+</header>
+
+<section class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+        <h3>Admin Panel</h3>
+        <a href="#">Overview</a>
+        <a href="#">Users</a>
+        <a href="#">Shops</a>
+        <a href="#">Products</a>
+        <a href="#">Orders</a>
+        <a href="#">Advertisements</a>
+        <a href="#">Reports</a>
+        <a href="#">Settings</a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dashboard-main">
+
+        <h1>Platform Overview</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2>2,430</h2>
+                <p>Total Users</p>
+            </div>
+            <div class="stat-card">
+                <h2>312</h2>
+                <p>Registered Shops</p>
+            </div>
+            <div class="stat-card">
+                <h2>18,920</h2>
+                <p>Total Products</p>
+            </div>
+            <div class="stat-card">
+                <h2>₹12.4L</h2>
+                <p>Monthly Sales</p>
+            </div>
+        </div>
+
+        <section class="dashboard-section">
+            <h2>Recent Shop Requests</h2>
+
+            <table class="dashboard-table">
+                <tr>
+                    <th>Shop Name</th>
+                    <th>Owner</th>
+                    <th>Street</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>Sri Sai Stores</td>
+                    <td>Ramesh</td>
+                    <td>MG Road</td>
+                    <td>Pending</td>
+                    <td>
+                        <button class="btn small primary">Approve</button>
+                        <button class="btn small danger">Reject</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Fresh Mart</td>
+                    <td>Anitha</td>
+                    <td>Temple Street</td>
+                    <td>Approved</td>
+                    <td>—</td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+
+</section>
+
+<footer>
+    <p>© 2026 NearShopMap Admin</p>
+</footer>
+
+</body>
+</html>
